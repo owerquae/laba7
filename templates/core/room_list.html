@@ -1,0 +1,23 @@
+{% extends "base.html" %} <!-- Наследуемся от базового шаблона -->
+{% block content %}
+<h1>Номера</h1>
+
+<!-- Форма поиска. Метод GET означает, что данные уйдут в URL (например, /?q=Люкс) -->
+<form method="get" style="margin-bottom: 1rem; display: flex; gap: 10px;">
+  <!-- Поле ввода. Значение value="{{ q }}" сохраняет введенный текст после поиска -->
+  <input type="text" name="q" placeholder="Поиск по номеру или категории..." value="{{ q }}" style="flex-grow: 1; padding: 8px;">
+  <button type="submit">Найти</button>
+</form>
+
+<div class="card">
+  <!-- Перебираем все номера, переданные из view (с учетом фильтра) -->
+  {% for room in rooms %}
+    <h3>Номер {{ room.number }} ({{ room.room_type.name }})</h3>
+    <a href="{% url 'room_detail' room.pk %}">Подробнее</a>
+    <hr>
+  {% empty %}
+    <!-- Если список пуст (ничего не найдено), показываем сообщение -->
+    <p>Ничего не найдено.</p>
+  {% endfor %}
+</div>
+{% endblock %}

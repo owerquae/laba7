@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Номер {{ room.number }}</h1>
+  <p>{{ room.room_type.name }} | {{ room.room_type.base_price }} руб.</p>
+  
+  <!-- Показываем форму бронирования только авторизованным пользователям -->
+  {% if user.is_authenticated %}
+    <h3>Забронировать</h3>
+    <form method="post" action="{% url 'book_room' room.pk %}">
+      {% csrf_token %} <!-- Обязательный токен для защиты от CSRF-атак -->
+      {{ booking_form.as_p }} <!-- Выводим форму в виде параграфов -->
+      <button type="submit">Забронировать</button>
+    </form>
+  {% else %}
+    <!-- Если гость, просим войти -->
+    <p><a href="/login/">Войдите</a>, чтобы бронировать.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Отзывы</h3>
+  
+  <!-- Форма для добавления отзыва (только для авторизованных) -->
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'add_review' room.pk %}">
+      {% csrf_token %}
+      {{ review_form.as_p }}
+      <button type="submit">Отправить</button>
+    </form>
+  {% endif %}
+  
+  <!-- Вывод существующих отзывов -->
+  {% for r in reviews %}
+    <p><strong>{{ r.user.username }}:</strong> {{ r.text }}</p>
+  {% endfor %}
+</div>
+{% endblock %}

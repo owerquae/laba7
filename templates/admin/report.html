@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %} <!-- Наследуем дизайн админки Django -->
+{% block content %}
+<h1>Отчет XLSX</h1>
+<form method="post">
+  {% csrf_token %}
+  <!-- Проходимся по всем доступным таблицам для отчета -->
+  {% for tname, tinfo in tables.items %}
+    <fieldset style="margin-bottom: 10px;">
+      <legend>{{ tname }}</legend>
+      <!-- Чекбокс для включения всей таблицы -->
+      <input type="checkbox" name="table_{{ tname }}"> Включить
+      <br>
+      <!-- Чекбоксы для выбора конкретных полей -->
+      {% for f in tinfo.fields %}
+        <input type="checkbox" name="field_{{ tname }}_{{ f }}"> {{ f }}
+      {% endfor %}
+    </fieldset>
+  {% endfor %}
+  <button type="submit">Скачать</button>
+</form>
+{% endblock %}

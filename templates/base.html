@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <!-- Обязательный тег для корректного отображения на мобильных устройствах -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отель</title>
+  <style>
+    /* Базовые стили для всего сайта */
+    body { font-family: sans-serif; background: #f5f6f8; margin: 0; }
+    header { background: #1a2b47; padding: 1rem; color: white; display: flex; gap: 1rem;}
+    header a { color: white; text-decoration: none; }
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    /* Стили карточек */
+    .card { background: white; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+    input, button { padding: 8px; margin-top: 5px; }
+    
+    /* Адаптивность для экранов поменьше (мобильные телефоны) */
+    @media (max-width: 600px) {
+      header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <!-- Главная страница -->
+  <a href="/">Главная</a>
+  
+  <!-- Проверяем, авторизован ли пользователь -->
+  {% if user.is_authenticated %}
+    <!-- Если да, показываем кнопку выхода -->
+    <a href="/logout/">Выйти ({{ user.username }})</a>
+  {% else %}
+    <!-- Если нет, показываем ссылки на вход и регистрацию -->
+    <a href="/login/">Вход</a>
+    <a href="/register/">Регистрация</a>
+  {% endif %}
+  
+  <!-- Ссылка на админку (доступна только персоналу) -->
+  <a href="/admin/">Админка</a>
+</header>
+
+<main class="container">
+  <!-- Сюда вставляется контент из дочерних шаблонов -->
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
