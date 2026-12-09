@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  # Контейнер с базой данных PostgreSQL
+  db:
+    image: postgres:16
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Сохраняем данные БД между перезапусками
+    ports:
+      - "5432:5432"
+
+  # Контейнер с нашим Django-приложением
+  web:
+    build: . # Собираем из Dockerfile в текущей папке
+    env_file: .env
+    depends_on:
+      - db # Запускать только после старта базы данных
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app # Монтируем текущую папку в контейнер (для удобной разработки)
+      - media:/app/media # Сохраняем загруженные фото
+
+# Именованные тома для сохранения данных
+volumes:
+  pgdata:
+  media:
